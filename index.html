@@ -147,7 +147,7 @@ footer{border-top:1.5px solid var(--line);padding:26px 0;color:var(--soft)}
     <p>I'm an AI-native software developer skilled in C, full-stack web development, object-oriented programming (OOP), and data structures and algorithms (DSA). As a Sales Engineer at PS Infotech, my role has been to connect clients' business needs with the team building the software. I'm open to all kinds of tech roles.</p>
     <p>I have experience using AI tools such as Gemini and GitHub Copilot to accelerate development and debug backend systems. I'm passionate about building scalable applications and explaining technical solutions clearly to clients.</p>
   </div>
-  <ul class="facts"><li><b>Studying</b>B.Tech in Information Technology, 2023 – 2027</li><li><b>University</b>Parul University, Vadodara</li><li><b>Experience</b>Sales Engineer, PS Infotech</li><li><b>Certified</b>AWS Academy Cloud Foundations</li></ul>
+  <ul class="facts"><li><b>Studying</b>B.Tech in Computer Science and Engineering, 2023 – 2027</li><li><b>University</b>Parul University, Vadodara</li><li><b>Experience</b>Sales Engineer, PS Infotech</li><li><b>Certified</b>AWS Academy Cloud Foundations</li></ul>
   </div>
 </div></section>
 
@@ -210,7 +210,7 @@ footer{border-top:1.5px solid var(--line);padding:26px 0;color:var(--soft)}
 <section id="education"><div class="wrap">
   <h2>Education</h2>
   <ol class="line" id="line">
-    <li><h3>B.Tech in Information Technology</h3><p>Parul University, Vadodara, 2023 – 2027<br>CGPA 6.72 (till 6th semester)</p></li>
+    <li><h3>B.Tech in Computer Science and Engineering</h3><p>Parul University, Vadodara, 2023 – 2027<br>CGPA 6.72 (till 6th semester)</p></li>
     <li><h3>Higher Secondary Education (PCM)</h3><p>Lions English School, 2022 – 2023<br>65%</p></li>
     <li><h3>Secondary Education</h3><p>Lions English School, 2021 – 2022<br>75%</p></li>
   </ol>
@@ -251,7 +251,7 @@ footer{border-top:1.5px solid var(--line);padding:26px 0;color:var(--soft)}
   </form></div>
 </div></section>
 </main>
-<footer><div class="wrap">Dhruv Kumar. <a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap">Dhruv Kumar. <a href="#top">Back to top</a><p class="note" style="margin-top:8px">This site counts visits and which buttons are used, to help me see what people find interesting. It does not collect your name or contact details unless you send a message.</p></div></footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -367,7 +367,7 @@ function roll(){
   if(!moving)return;
   for(let s=0;s<4;s++){
     for(const b of balls){if(b.in)continue;b.x+=b.vx/4;b.y+=b.vy/4;
-      if(pockets.some(([x,y])=>Math.hypot(b.x-x,b.y-y)<30)){b.in=true;b.vx=b.vy=0;if(b.t){potted++;score.textContent=potted===6?`Table cleared in ${shots} shots.`:`Potted ${b.t}. ${6-potted} to go.`;if(potted===6)burst(innerWidth/2,innerHeight/2)}continue}
+      if(pockets.some(([x,y])=>Math.hypot(b.x-x,b.y-y)<30)){b.in=true;b.vx=b.vy=0;if(b.t){potted++;score.textContent=potted===6?`Table cleared in ${shots} shots.`:`Potted ${b.t}. ${6-potted} to go.`;if(potted===6){burst(innerWidth/2,innerHeight/2);track('pool-cleared','A visitor cleared the pool table in '+shots+' shots.')}}continue}
       if(b.x<24+R||b.x>776-R){b.x=clamp(b.x,24+R,776-R);b.vx*=-.9}
       if(b.y<24+R||b.y>396-R){b.y=clamp(b.y,24+R,396-R);b.vy*=-.9}}
     for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],b=balls[j];if(a.in||b.in)continue;
@@ -382,6 +382,28 @@ let from;const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.l
 drag(cv,e=>from=pt(e),e=>{if(moving)return;const p=pt(e);aim={x:from.x-p.x,y:from.y-p.y};draw()},e=>e.type==='pointercancel'?(aim=null,draw()):shoot());
 cv.onkeydown=e=>{if(!['ArrowLeft','ArrowRight',' '].includes(e.key))return;e.preventDefault();if(moving)return;if(e.key==='ArrowLeft')keyA-=.06;if(e.key==='ArrowRight')keyA+=.06;aim={x:Math.cos(keyA)*110,y:Math.sin(keyA)*110};e.key===' '?shoot():draw()};
 $('#rack').onclick=rack;rack();
+
+// alerts and stats
+const NTFY='dhruv-portfolio-3788b480d0e842e4',W3KEY='',GC='';
+const seen=new Set();
+function track(ev,msg){
+  if(seen.has(ev))return;seen.add(ev);
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:ev,title:msg,event:true})}catch(e){}
+  try{fetch('https://ntfy.sh/'+NTFY,{method:'POST',body:msg,headers:{Title:'Portfolio: '+ev,Tags:'eyes'}}).catch(()=>{})}catch(e){}
+}
+if(GC){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.append(sc)}
+const dev=matchMedia('(pointer:coarse)').matches?'phone/tablet':'computer';
+track('visit','Someone opened your portfolio on a '+dev+(document.referrer?' from '+new URL(document.referrer).hostname:'')+'.');
+let deep=0;addEventListener('scroll',()=>{const p=scrollY/Math.max(1,root.scrollHeight-innerHeight);if(p>.9)track('scrolled-to-end','A visitor scrolled to the bottom.')},{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;
+  if(a.matches('a.award'))track('certificate','A visitor opened your AWS certificate.');
+  else if(a.href&&a.href.includes('onrender.com'))track('emosense-demo','A visitor opened the EmoSense live demo.');
+  else if(a.href&&a.href.includes('linkedin.com/in'))track('linkedin','A visitor tapped your LinkedIn link.');
+  else if(a.matches('[data-copy]'))track('copy-contact','A visitor copied your contact details.');
+  else if(a.id==='drop')track('skills-drop','A visitor played with your skills.');
+  else if(a.id==='theme')track('dark-mode','A visitor switched the theme.');
+});
+cv.addEventListener('pointerdown',()=>track('pool','A visitor started the pool game.'));
 // swipe deck
 const deck=$('#deck');let cards=$$('.swipe'),busy=false;
 function layout(){cards.forEach((c,i)=>{c.style.zIndex=9-i;c.style.transform=`translateY(${i*10}px) scale(${1-i*.05}) rotate(${i?(i%2?3:-3):0}deg)`;c.style.opacity=1;c.setAttribute('aria-hidden',i>0)})}
@@ -393,16 +415,19 @@ $('#next').onclick=()=>fling(1);layout();
 function burst(x,y){if(calm)return;for(let i=0;i<40;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${x}px;top:${y}px;background:${['#ff5b2e','#2f4bff','#ffc93c','#137a5c'][i%4]}`;document.body.append(b);
   const a=Math.random()*6.28,d=60+Math.random()*160;b.animate([{transform:'none'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${d*3}deg)`,offset:.6},{transform:`translate(${Math.cos(a)*d*1.2}px,${Math.sin(a)*d+220}px) rotate(${d*5}deg)`,opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>b.remove()}}
 const hold=$('#hold'),label=hold.querySelector('span');let timer;
-function start(){clearTimeout(timer);hold.classList.add('going');label.textContent='Keep holding';timer=setTimeout(()=>{timer=0;const r=hold.getBoundingClientRect();burst(r.left+r.width/2,r.top);hold.classList.remove('going');label.textContent='Hello! Write me a message';$('#form').n.focus({preventScroll:true})},1200)}
+function start(){clearTimeout(timer);hold.classList.add('going');label.textContent='Keep holding';timer=setTimeout(()=>{timer=0;const r=hold.getBoundingClientRect();burst(r.left+r.width/2,r.top);hold.classList.remove('going');label.textContent='Hello! Write me a message';track('hold-hello','A visitor held the hello button.');$('#form').n.focus({preventScroll:true})},1200)}
 function stop(){if(!timer)return;clearTimeout(timer);timer=0;hold.classList.remove('going');label.textContent='Hold to say hello'}
 hold.onpointerdown=start;['pointerup','pointerleave','pointercancel','blur'].forEach(n=>hold.addEventListener(n,stop));
 hold.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start()}};hold.onkeyup=stop;hold.oncontextmenu=e=>e.preventDefault();
 // contact
 $$('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',2000)});
-$('#form').onsubmit=e=>{e.preventDefault();const f=e.target,n=f.n.value.trim(),m=f.m.value.trim();
-  if(!n||!m){$('#status').textContent='Enter your name and a message.';return}
+$('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,n=f.n.value.trim(),m=f.m.value.trim(),st=$('#status');
+  if(!n||!m){st.textContent='Enter your name and a message.';return}
+  track('form-'+Date.now(),'New message from '+n+'. Check your email.');
+  if(W3KEY){st.textContent='Sending...';try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'Portfolio message from '+n,name:n,message:m})});const j=await r.json();if(j.success){st.textContent='Sent. Thank you, I will reply soon.';f.reset();return}}catch(x){}
+    st.textContent='Could not send. Email dhruvv0908@gmail.com directly.';return}
   location.href=`mailto:dhruvv0908@gmail.com?subject=${encodeURIComponent('Portfolio message from '+n)}&body=${encodeURIComponent(m+'\n\n'+n)}`;
-  $('#status').textContent='If no draft opened, email dhruvv0908@gmail.com directly.'};
+  st.textContent='If no draft opened, email dhruvv0908@gmail.com directly.'};
 </script>
 </body>
 </html>
